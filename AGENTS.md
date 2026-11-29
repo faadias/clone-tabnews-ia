@@ -32,6 +32,7 @@ Contexto base para agentes de IA que trabalham neste repositório.
 - Prefira a solução mais simples, com o mínimo de código e de dependências necessário.
 - Depois de alterar arquivos, sempre rode `npm run format` e `npm run lint`. Corrija os erros do lint antes de considerar a tarefa concluída e, se algum não puder ser corrigido, informe.
 - Não faça commit nem push sem pedido explícito.
+- Há um hook de pre-commit (Husky + lint-staged, em `.husky/pre-commit` e `.lintstagedrc.json`) que roda o ESLint e o Prettier nos arquivos em stage. Não o pule com `--no-verify`.
 - Depois de uma análise de performance com o Chrome DevTools via MCP, sempre pare as instâncias do Next (`npm run dev`/`npm run start`) que você iniciou para a análise. Verifique se elas realmente pararam e, em caso negativo, informe.
 
 ## Ambiente
