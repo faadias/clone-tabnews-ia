@@ -21,12 +21,16 @@ Contexto base para agentes de IA que trabalham neste repositório.
 - `npm run dev`: servidor de desenvolvimento (http://localhost:3000).
 - `npm run build`: build de produção.
 - `npm run start`: roda o build de produção.
+- `npm run lint`: verifica o código com o ESLint.
+- `npm run format`: formata os arquivos com o Prettier.
+- `npm run format:check`: verifica a formatação sem alterar arquivos.
 
 ## Convenções
 
 - Idioma: português do Brasil (pt-BR) para textos da interface, comentários, mensagens de commit e documentação.
 - Siga as convenções atuais e oficiais do Next.js (App Router, Server Components por padrão, `"use client"` apenas quando houver interatividade ou APIs do navegador).
 - Prefira a solução mais simples, com o mínimo de código e de dependências necessário.
+- Depois de alterar arquivos, sempre rode `npm run format` e `npm run lint`. Corrija os erros do lint antes de considerar a tarefa concluída e, se algum não puder ser corrigido, informe.
 - Não faça commit nem push sem pedido explícito.
 - Depois de uma análise de performance com o Chrome DevTools via MCP, sempre pare as instâncias do Next (`npm run dev`/`npm run start`) que você iniciou para a análise. Verifique se elas realmente pararam e, em caso negativo, informe.
 
