@@ -28,6 +28,7 @@ Contexto base para agentes de IA que trabalham neste repositório.
 ## Convenções
 
 - Idioma: português do Brasil (pt-BR) para textos da interface, comentários, mensagens de commit e documentação.
+- Sempre se comunique com o usuário em português do Brasil (pt-BR).
 - Siga as convenções atuais e oficiais do Next.js (App Router, Server Components por padrão, `"use client"` apenas quando houver interatividade ou APIs do navegador).
 - Prefira a solução mais simples, com o mínimo de código e de dependências necessário.
 - Depois de alterar arquivos, sempre rode `npm run format` e `npm run lint`. Corrija os erros do lint antes de considerar a tarefa concluída e, se algum não puder ser corrigido, informe.
