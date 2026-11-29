@@ -28,6 +28,7 @@ Contexto base para agentes de IA que trabalham neste repositório.
 - Siga as convenções atuais e oficiais do Next.js (App Router, Server Components por padrão, `"use client"` apenas quando houver interatividade ou APIs do navegador).
 - Prefira a solução mais simples, com o mínimo de código e de dependências necessário.
 - Não faça commit nem push sem pedido explícito.
+- Depois de uma análise de performance com o Chrome DevTools via MCP, sempre pare as instâncias do Next (`npm run dev`/`npm run start`) que você iniciou para a análise. Verifique se elas realmente pararam e, em caso negativo, informe.
 
 ## Ambiente
 
