@@ -1,0 +1,7 @@
+# Skills de terceiros instaladas pela CLI skills
+.agents
+.claude
+skills-lock.json
+
+# Gerado pelo npm
+package-lock.json

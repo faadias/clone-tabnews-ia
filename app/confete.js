@@ -1,27 +1,33 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-// Carrega a biblioteca em um chunk separado, fora do caminho crítico da página
+// Carrega a biblioteca em um chunk separado, fora do caminho crítico da página.
+// Sem SSR, ela usa o tamanho da janela como largura e altura padrão.
 const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
+const CONSULTA = "(prefers-reduced-motion: reduce)";
+
+function assinar(aoMudar) {
+  const media = window.matchMedia(CONSULTA);
+  media.addEventListener("change", aoMudar);
+  return () => media.removeEventListener("change", aoMudar);
+}
+
 export default function Confete() {
-  const [tamanho, setTamanho] = useState(null);
+  // Respeita quem prefere menos animação (e poupa CPU nesse caso).
+  // No servidor não há janela, então nada é renderizado.
+  const reduzirMovimento = useSyncExternalStore(
+    assinar,
+    () => window.matchMedia(CONSULTA).matches,
+    () => true,
+  );
 
-  // O tamanho da janela só existe no navegador
-  useEffect(() => {
-    // Respeita quem prefere menos animação (e poupa CPU nesse caso)
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setTamanho({ width: window.innerWidth, height: window.innerHeight });
-  }, []);
-
-  if (!tamanho) return null;
+  if (reduzirMovimento) return null;
 
   return (
     <Confetti
-      width={tamanho.width}
-      height={tamanho.height}
       recycle={false}
       style={{ position: "fixed", pointerEvents: "none" }}
     />
