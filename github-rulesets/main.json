@@ -44,6 +44,14 @@
           {
             "context": "Prettier",
             "integration_id": 15368
+          },
+          {
+            "context": "Vitest",
+            "integration_id": 15368
+          },
+          {
+            "context": "Vitest",
+            "integration_id": 15368
           }
         ]
       }
