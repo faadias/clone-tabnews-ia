@@ -20,12 +20,16 @@ async function esperarServidor(servidor, limiteEmMs = 30000) {
 }
 
 export default async function setup({ provide }) {
+  // O `next start` roda em modo produção e não lê o .env.development,
+  // então as credenciais do banco local são carregadas aqui e repassadas ao servidor.
+  process.loadEnvFile(".env.development");
+
   // Usa o build gerado por `next build` (o script `npm test` roda o build antes).
   const servidor = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "--port", String(PORTA)],
     // Grupo de processos próprio, para encerrar o servidor e eventuais filhos de uma vez.
-    { detached: true, stdio: "ignore" },
+    { detached: true, stdio: "ignore", env: process.env },
   );
 
   const encerrar = async () => {
