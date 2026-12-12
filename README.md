@@ -43,3 +43,10 @@ Legenda: 💬 pedido feito ao Claude Code em conversa; ⚙️ ação manual.
     - Clicar em **Create**.
 
     Como alternativa, dá para importar o ruleset exportado em **Settings > Rules > Rulesets > New ruleset > Import a ruleset**, a partir do arquivo `github-rulesets/main.json`.
+
+### Testes
+
+18. 💬 _"Configure o Vitest com um comando que faça o build e verifique que a home retorna 200 e mostra 'Em construção' e que um endereço que não existe retorna 404. No fim, o comando deve desligar o servidor."_ Resultado: o script `npm test` (`next build && vitest run`). O `vitest.config.mjs` aponta para o `tests/servidor.js`, que sobe o `next start` na porta 3100 antes dos testes e o desliga no fim. Os testes ficam em `tests/paginas.test.js`.
+19. 💬 _"Coloque o npm test no CI, depois abra um pull request com a home quebrada de propósito e acompanhe os checks."_ Resultado: `.github/workflows/tests.yaml`, com o job `Vitest` (`npm test`), usando as mesmas actions e versão do Node do workflow de linting. Com a home quebrada, o job `Vitest` falhou como esperado.
+20. 💬 _"Remova o commit da home quebrada e acompanhe os checks."_ Com o commit removido, todos os checks passaram.
+21. ⚙️ Exigir o check `Vitest` no ruleset da `main`. No GitHub, em **Settings > Rules > Rulesets > main > Require status checks to pass > Add checks**, adicionar `Vitest` com a origem **GitHub Actions** e clicar em **Save changes**. Depois, exportar o ruleset de novo para atualizar o `github-rulesets/main.json`.
