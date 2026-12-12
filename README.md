@@ -24,3 +24,22 @@ Legenda: 💬 pedido feito ao Claude Code em conversa; ⚙️ ação manual.
 11. 💬 _"Configure o ESLint seguindo a documentação oficial do Next.js para a versão instalada"_ e depois _"corrija o erro do lint"_.
 12. 💬 _"Configure o Prettier seguindo a documentação da versão instalada e formate os arquivos."_
 13. 💬 _"Configure um hook de pre-commit com Husky e lint-staged rodando ESLint e Prettier, seguindo a documentação da versão instalada."_
+
+### GitHub Actions
+
+14. 💬 _"Crie um workflow do GitHub Actions que rode as verificações do ESLint e Prettier nos pull requests. Use as versões mais recentes das actions."_ Resultado: `.github/workflows/linting.yaml`, com os jobs `ESLint` (`npm run lint`) e `Prettier` (`npm run format:check`), usando `actions/checkout@v7`, `actions/setup-node@v7` e Node 24.
+15. 💬 _"Abra um pull request com um erro do ESLint e outro do Prettier."_ Os dois jobs falharam como esperado. Esse passo também é necessário para que o GitHub conheça os checks `ESLint` e `Prettier` antes de exigi-los no ruleset.
+16. 💬 _"Remova o commit com os erros, mas não faça o merge ainda."_ Com o commit removido, os dois jobs passaram.
+17. ⚙️ Criar um ruleset que impeça o merge na `main` quando os checks falharem. No GitHub, em **Settings > Rules > Rulesets > New ruleset > New branch ruleset**:
+    - **Ruleset name**: `main`.
+    - **Enforcement status**: `Active`.
+    - **Bypass list**: vazia (ninguém pode ignorar as regras).
+    - **Target branches**: **Add target > Include default branch**.
+    - **Rules**:
+      - **Restrict deletions**: marcado.
+      - **Block force pushes**: marcado.
+      - **Require a pull request before merging**: marcado, com **Required approvals** em `0` e os métodos de merge `Merge`, `Squash` e `Rebase` permitidos.
+      - **Require status checks to pass**: marcado. Em **Add checks**, adicionar `ESLint` e `Prettier`, ambos com a origem **GitHub Actions**.
+    - Clicar em **Create**.
+
+    Como alternativa, dá para importar o ruleset exportado em **Settings > Rules > Rulesets > New ruleset > Import a ruleset**, a partir do arquivo `github-rulesets/main.json`.
